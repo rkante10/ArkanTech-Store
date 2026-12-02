@@ -8,42 +8,53 @@
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
-      --bg: #f1f5f9;
-      --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --muted: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --wa: #16a34a;
-      --wa-dark: #15803d;
       --promo: #dc2626;
     }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     }
     body {
-      background: var(--bg);
+      min-height: 100vh;
       color: var(--text);
       line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.28), transparent 38%),
+        radial-gradient(circle at 75% 82%, rgba(45, 212, 191, 0.24), transparent 40%),
+        linear-gradient(155deg, #e0f2fe 0%, #eff6ff 48%, #f8fafc 100%);
+      background-attachment: fixed;
     }
     header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 0;
+      top: 10px;
       z-index: 50;
+      padding: 0 14px;
     }
     .nav-wrap {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
     }
     .brand {
       display: flex;
@@ -58,24 +69,29 @@
       width: 36px;
       height: 36px;
       flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
     }
     nav {
       display: flex;
-      gap: 14px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
     }
     nav a {
       text-decoration: none;
       color: var(--muted);
-      padding: 6px 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
     }
     nav a.active,
     nav a:hover {
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(37, 99, 235, 0.12);
     }
     main {
       max-width: 1020px;
@@ -83,17 +99,19 @@
       padding: 20px 16px;
     }
     .map-hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
       overflow: hidden;
       margin-bottom: 24px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
     .map-frame-wrap {
       width: 100%;
       height: 300px;
-      background: #dbeafe;
+      background: rgba(219, 234, 254, 0.6);
     }
     .map-frame-wrap iframe {
       width: 100%;
@@ -102,13 +120,14 @@
       display: block;
     }
     .map-caption {
-      padding: 16px 20px;
+      padding: 18px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.48);
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
     }
     .map-caption h1 {
       font-size: 1.25rem;
@@ -126,29 +145,36 @@
       flex-wrap: wrap;
     }
     .btn {
-      padding: 10px 15px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
       display: inline-block;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
     }
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(29, 78, 216, 0.92));
       color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .btn-wa {
-      background: var(--wa);
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(21, 128, 61, 0.92));
       color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .btn-outline {
-      background: #eff6ff;
+      background: rgba(255, 255, 255, 0.72);
       color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       font-size: 0.84rem;
-      padding: 8px 12px;
+      padding: 8px 13px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .section-head {
       display: flex;
@@ -164,9 +190,13 @@
     }
     .section-head a {
       text-decoration: none;
-      color: var(--primary);
+      color: var(--primary-dark);
       font-weight: 700;
       font-size: 0.9rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
     .featured-grid {
       display: grid;
@@ -175,19 +205,22 @@
       margin-bottom: 26px;
     }
     .home-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
     .home-thumb {
       height: 170px;
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.75) 0%, rgba(219, 234, 254, 0.65) 100%);
       position: relative;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -204,26 +237,29 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: var(--promo);
+      background: rgba(220, 38, 38, 0.9);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 3px 9px;
-      border-radius: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
     .cat-tag {
       position: absolute;
       bottom: 8px;
       right: 10px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.72);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .home-body {
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -250,33 +286,49 @@
       font-weight: 800;
       color: var(--text);
     }
-    .sticky-anon-wrap {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 20px;
-    }
-    .sticky-anon {
-      position: sticky;
-      bottom: 16px;
-      z-index: 20;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
-      pointer-events: none;
-    }
     footer {
       text-align: center;
       padding: 22px 16px;
       font-size: 0.85rem;
       color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: var(--card);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       margin-top: 28px;
+    }
+    .creator-badge-pro {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.76) 0%, rgba(30, 58, 138, 0.78) 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+    .creator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      flex-shrink: 0;
+    }
+    .creator-handle {
+      color: #bae6fd;
+      font-weight: 800;
     }
   </style>
 </head>
@@ -303,8 +355,8 @@
     <section class="map-hero" aria-label="Peta Lokasi Usaha">
       <div class="map-frame-wrap">
         <iframe
-          title="Peta Lokasi Perum Citra Karawang Megah"
-          src="https://www.google.com/maps?q=Perum+Citra+Karawang+Megah,+Kondangjaya,+Karawang+Timur,+Karawang&output=embed"
+          title="Peta Lokasi Perumahan Citra Karawang Megah Desa Lemahmulya Kecamatan Majalaya"
+          src="https://www.google.com/maps?q=Perumahan+Citra+Karawang+Megah,+Lemahmulya,+Kec.+Majalaya,+Karawang,+Jawa+Barat+41371&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
@@ -312,11 +364,11 @@
       <div class="map-caption">
         <div>
           <h1>ArkanTech Store — Lokasi Usaha</h1>
-          <p>Perum Citra Karawang Megah, Kondangjaya, Kec. Karawang Tim., Karawang, Jawa Barat 41371</p>
+          <p>Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya, Karawang, Jawa Barat 41371</p>
         </div>
         <div class="hero-actions">
           <a href="produk.html" class="btn btn-primary">Lihat Produk</a>
-          <a href="https://wa.me/6281400585918?text=Halo%20ArkanTech%20Store%20(Perum%20Citra%20Karawang%20Megah)%2C%20saya%20ingin%20bertanya%20seputar%20produk." target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
+          <a href="https://wa.me/6281400585918?text=Halo%20ArkanTech%20Store%20(Perumahan%20Citra%20Karawang%20Megah%2C%20Desa%20Lemahmulya%2C%20Kec.%20Majalaya)%2C%20saya%20ingin%20bertanya%20seputar%20produk." target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
         </div>
       </div>
     </section>
@@ -327,16 +379,17 @@
     </div>
 
     <section class="featured-grid" id="homeProductGrid"></section>
-
-    <div class="sticky-anon-wrap">
-      <div class="sticky-anon">create by anonim</div>
-    </div>
   </main>
 
   <footer>
-    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    <strong>ArkanTech Store</strong> — Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya • WA: 0814-0058-5918<br/>
     Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
   </footer>
+
+  <div class="creator-badge-pro" aria-label="Kredit pembuat">
+    <span class="creator-dot"></span>
+    <span>create by <span class="creator-handle">rkntfqrrhmn</span></span>
+  </div>
 
   <script>
     var ARTWORK = {
