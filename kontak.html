@@ -7,74 +7,249 @@
   <style>
     :root {
       --primary: #2563eb;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --primary-dark: #1d4ed8;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --muted: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --wa: #16a34a;
       --wa-dark: #15803d;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.28), transparent 38%),
+        radial-gradient(circle at 75% 82%, rgba(45, 212, 191, 0.24), transparent 40%),
+        linear-gradient(155deg, #e0f2fe 0%, #eff6ff 48%, #f8fafc 100%);
+      background-attachment: fixed;
+    }
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      padding: 0 14px;
     }
     .nav-wrap {
-      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 1.1rem;
     }
-    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
-    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
-    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; }
-    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
-    .cart-btn-nav {
-      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-      display: inline-flex; align-items: center; gap: 6px;
+    .logo-svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
     }
-    .cart-badge { background: var(--primary); color: #fff; font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; }
-
-    main { max-width: 1020px; margin: 0 auto; padding: 22px 16px; }
-    .page-head { margin-bottom: 18px; }
-    .page-head h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
-    .page-head p { font-size: 0.92rem; color: var(--muted); }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; }
-    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
-
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a.active,
+    nav a:hover {
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .page-head {
+      margin-bottom: 18px;
+    }
+    .page-head h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .page-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
-    .card h2 { font-size: 1.12rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
-    .info-item { margin-bottom: 12px; font-size: 0.92rem; color: var(--muted); }
-    .info-item strong { color: var(--text); display: block; }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+    .info-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .info-item:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+      padding-bottom: 0;
+    }
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .info-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
     .form-control {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 0.9rem; outline: none; background: #fff;
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--text);
+      backdrop-filter: blur(10px);
     }
-    .form-control:focus { border-color: var(--primary); }
+    .form-control:focus {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
     .btn-wa {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; padding: 12px 16px; border-radius: 10px; border: none;
-      background: var(--wa); color: #fff; font-weight: 700; font-size: 0.94rem;
-      text-decoration: none; cursor: pointer; transition: 0.2s;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(21, 128, 61, 0.92));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .btn-wa:hover { background: var(--wa-dark); }
-
+    .btn-wa:hover {
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.96), rgba(22, 101, 52, 0.96));
+    }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      min-height: 20px;
+    }
     footer {
-      text-align: center; padding: 22px 16px; font-size: 0.85rem;
-      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-top: 28px;
+    }
+    .creator-badge-pro {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.76) 0%, rgba(30, 58, 138, 0.78) 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+    .creator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      flex-shrink: 0;
+    }
+    .creator-handle {
+      color: #bae6fd;
+      font-weight: 800;
     }
   </style>
 </head>
@@ -93,7 +268,6 @@
         <a href="tentang.html">Tentang Usaha</a>
         <a href="produk.html">Produk</a>
         <a href="kontak.html" class="active">Kontak</a>
-        <a href="produk.html#keranjang" class="cart-btn-nav">🛒 Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
       </nav>
     </div>
   </header>
@@ -101,110 +275,85 @@
   <main>
     <div class="page-head">
       <h1>Kontak & Pemesanan</h1>
-      <p>Hubungi admin kami atau isi formulir pemesanan cepat di bawah ini untuk langsung terhubung ke WhatsApp.</p>
+      <p>Hubungi ArkanTech Store langsung lewat WhatsApp untuk tanya stok, konsultasi produk, atau pemesanan.</p>
     </div>
 
-    <div class="grid-2">
+    <div class="contact-layout">
       <section class="card">
-        <h2>📍 Informasi Toko</h2>
+        <h2>Informasi Usaha</h2>
         <div class="info-item">
-          <strong>Nama Usaha</strong>
-          ArkanTech Store (Toko Komputer & Aksesoris)
+          <div class="info-label">Nama Toko</div>
+          <div class="info-val">ArkanTech Store</div>
         </div>
         <div class="info-item">
-          <strong>WhatsApp Layanan</strong>
-          0814-0058-5918
+          <div class="info-label">Alamat</div>
+          <div class="info-val">Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya, Karawang, Jawa Barat 41371</div>
         </div>
         <div class="info-item">
-          <strong>Alamat / Lokasi Layanan</strong>
-          Perum Citra Karawang Megah (Melayani COD & Kirim Paket)
+          <div class="info-label">WhatsApp Resmi</div>
+          <div class="info-val">0814-0058-5918 (6281400585918)</div>
         </div>
-        <div class="info-item">
-          <strong>Jam Operasional</strong>
-          Senin – Sabtu, Pukul 09.00 – 20.00 WIB
-        </div>
-        <div class="info-item">
-          <strong>Alur Pemesanan</strong>
-          1. Pilih produk di halaman Katalog atau lewat form di samping.<br/>
-          2. Konfirmasi stok & metode pengambilan via WhatsApp.<br/>
-          3. Pembayaran saat barang dicek (COD) atau transfer.
-        </div>
-        <a id="directWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa" style="margin-top:8px;">
-          💬 Chat Langsung Admin WhatsApp
+        <a
+          href="https://wa.me/6281400585918?text=Halo%20ArkanTech%20Store%20(Perumahan%20Citra%20Karawang%20Megah%2C%20Desa%20Lemahmulya%2C%20Kec.%20Majalaya)%2C%20saya%20ingin%20menghubungi%20admin."
+          target="_blank"
+          rel="noopener"
+          class="btn btn-wa"
+        >
+          Buka Chat WhatsApp Langsung
         </a>
       </section>
 
       <section class="card">
-        <h2>📝 Formulir Pemesanan Cepat</h2>
-        <form id="orderForm">
+        <h2>Kirim Pesan Cepat ke WhatsApp</h2>
+        <form onsubmit="kirimPesanWA(event)">
           <div class="form-group">
-            <label for="buyerName">Nama Pembeli</label>
-            <input type="text" id="buyerName" class="form-control" placeholder="Masukkan nama Anda" required />
+            <label for="namaPembeli">Nama Anda</label>
+            <input type="text" id="namaPembeli" class="form-control" placeholder="Masukkan nama Anda" required />
           </div>
           <div class="form-group">
-            <label for="productSelect">Pilih Produk</label>
-            <select id="productSelect" class="form-control">
-              <option value="SSD NVMe 512GB Gen3 - Rp 585.000">SSD NVMe 512GB Gen3 — Rp 585.000</option>
-              <option value="Keyboard Mechanical 65% - Rp 340.000">Keyboard Mechanical 65% — Rp 340.000</option>
-              <option value="Mouse Wireless Ergonomis - Rp 145.000">Mouse Wireless Ergonomis — Rp 145.000</option>
-              <option value="Flashdisk USB 3.2 64GB - Rp 85.000">Flashdisk USB 3.2 64GB — Rp 85.000</option>
-              <option value="USB Hub 4-Port USB 3.0 - Rp 95.000">USB Hub 4-Port USB 3.0 — Rp 95.000</option>
-              <option value="Stand Laptop Aluminium - Rp 120.000">Stand Laptop Aluminium — Rp 120.000</option>
-            </select>
+            <label for="produkMinat">Produk / Topik yang Ditanyakan</label>
+            <input type="text" id="produkMinat" class="form-control" placeholder="Contoh: SSD NVMe 512GB atau Keyboard 65%" />
           </div>
           <div class="form-group">
-            <label for="orderQty">Jumlah Unit</label>
-            <input type="number" id="orderQty" class="form-control" min="1" value="1" required />
+            <label for="isiPesan">Pesan / Catatan</label>
+            <textarea id="isiPesan" class="form-control" placeholder="Tuliskan pertanyaan atau detail pesanan Anda..." required></textarea>
           </div>
-          <div class="form-group">
-            <label for="deliveryMethod">Metode Pengambilan / Pengiriman</label>
-            <select id="deliveryMethod" class="form-control">
-              <option value="COD (Perum Citra Karawang Megah & Sekitarnya)">COD (Perum Citra Karawang Megah & Sekitarnya)</option>
-              <option value="Ambil Langsung di Lokasi">Ambil Langsung di Lokasi</option>
-              <option value="Kirim Kurir / Ekspedisi">Kirim Kurir / Ekspedisi</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="orderNote">Catatan Tambahan (Opsional)</label>
-            <textarea id="orderNote" class="form-control" rows="2" placeholder="Contoh: Minta dicek sebelum dikirim..."></textarea>
-          </div>
-          <button type="submit" class="btn-wa">🚀 Kirim Pesanan ke WhatsApp</button>
+          <button type="submit" class="btn btn-wa">Kirim ke WhatsApp</button>
+          <div class="status-note" id="formStatus">Pesan akan otomatis disusun ke format WhatsApp resmi toko.</div>
         </form>
       </section>
     </div>
   </main>
 
   <footer>
-    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    <strong>ArkanTech Store</strong> — Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya • WA: 0814-0058-5918<br/>
     Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
   </footer>
 
+  <div class="creator-badge-pro" aria-label="Kredit pembuat">
+    <span class="creator-dot"></span>
+    <span>create by <span class="creator-handle">rkntfqrrhmn</span></span>
+  </div>
+
   <script>
-    const WA_NUMBER = "6281400585918";
+    var WA_NUMBER = "6281400585918";
 
-    const savedCart = JSON.parse(localStorage.getItem("arkantech_cart") || "[]");
-    document.getElementById("navCartCount").textContent = savedCart.reduce((s, i) => s + i.qty, 0);
-
-    document.getElementById("directWaBtn").href =
-      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo ArkanTech Store (Perum Citra Karawang Megah), saya ingin berkonsultasi mengenai produk.")}`;
-
-    document.getElementById("orderForm").addEventListener("submit", function(e) {
+    function kirimPesanWA(e) {
       e.preventDefault();
-      const nama = document.getElementById("buyerName").value.trim();
-      const produk = document.getElementById("productSelect").value;
-      const jumlah = document.getElementById("orderQty").value;
-      const metode = document.getElementById("deliveryMethod").value;
-      const catatan = document.getElementById("orderNote").value.trim() || "-";
+      var nama = document.getElementById("namaPembeli").value.trim();
+      var topik = document.getElementById("produkMinat").value.trim();
+      var pesan = document.getElementById("isiPesan").value.trim();
 
-      const pesan = `Halo ArkanTech Store (Perum Citra Karawang Megah), saya ingin melakukan pemesanan:\n\n` +
-        `• Nama: ${nama}\n` +
-        `• Produk: ${produk}\n` +
-        `• Jumlah: ${jumlah} unit\n` +
-        `• Metode: ${metode}\n` +
-        `• Catatan: ${catatan}\n\nTerima kasih!`;
+      var teks =
+        "Halo ArkanTech Store (Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya)\n" +
+        "Nama: " + nama + "\n" +
+        (topik ? "Produk/Topik: " + topik + "\n" : "") +
+        "Pesan: " + pesan;
 
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener");
-    });
+      document.getElementById("formStatus").textContent = "Membuka WhatsApp untuk mengirim pesan...";
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
+    }
   </script>
 </body>
-</html>
+  </html>
+  
