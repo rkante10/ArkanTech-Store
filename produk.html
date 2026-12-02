@@ -178,18 +178,20 @@
     }
     .thumb {
       height: 180px;
-      background: #dbeafe;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
       position: relative;
       border-bottom: 1px solid var(--border);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
     }
-    .thumb img {
+    .thumb svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      max-width: 210px;
+      max-height: 135px;
       display: block;
     }
     .badge {
@@ -202,6 +204,7 @@
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 6px;
+      z-index: 2;
     }
     .cat-tag {
       position: absolute;
@@ -213,6 +216,7 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
+      z-index: 2;
     }
     .body {
       padding: 15px;
@@ -447,6 +451,71 @@
   <script>
     var WA_NUMBER = "6281400585918";
 
+    var ARTWORK = {
+      ssd:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="38" y="28" width="144" height="74" rx="10" fill="#1e293b"/>' +
+          '<rect x="46" y="36" width="128" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>' +
+          '<rect x="60" y="48" width="38" height="26" rx="4" fill="#2563eb"/>' +
+          '<rect x="108" y="48" width="52" height="12" rx="3" fill="#475569"/>' +
+          '<rect x="108" y="64" width="34" height="10" rx="3" fill="#64748b"/>' +
+          '<rect x="64" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="84" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="104" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="124" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<text x="110" y="90" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">NVMe M.2 SSD</text>' +
+        '</svg>',
+      keyboard:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="24" y="34" width="172" height="64" rx="12" fill="#1e293b"/>' +
+          '<rect x="32" y="42" width="156" height="48" rx="8" fill="#334155"/>' +
+          '<rect x="40" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="58" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="76" y="49" width="14" height="12" rx="3" fill="#2563eb"/>' +
+          '<rect x="94" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="112" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="130" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="148" y="49" width="32" height="12" rx="3" fill="#e2e8f0"/>' +
+          '<rect x="40" y="66" width="22" height="12" rx="3" fill="#e2e8f0"/>' +
+          '<rect x="66" y="66" width="76" height="12" rx="3" fill="#ffffff"/>' +
+          '<rect x="146" y="66" width="34" height="12" rx="3" fill="#2563eb"/>' +
+        '</svg>',
+      mouse:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="78" y="20" width="64" height="90" rx="32" fill="#1e293b" stroke="#64748b" stroke-width="3"/>' +
+          '<line x1="110" y1="22" x2="110" y2="56" stroke="#475569" stroke-width="2.5"/>' +
+          '<rect x="105" y="34" width="10" height="18" rx="5" fill="#2563eb"/>' +
+          '<circle cx="110" cy="76" r="5" fill="#38bdf8"/>' +
+        '</svg>',
+      flashdisk:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="34" y="46" width="34" height="38" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>' +
+          '<rect x="42" y="54" width="8" height="8" rx="1.5" fill="#475569"/>' +
+          '<rect x="42" y="68" width="8" height="8" rx="1.5" fill="#475569"/>' +
+          '<rect x="68" y="40" width="102" height="50" rx="10" fill="#1d4ed8"/>' +
+          '<rect x="80" y="52" width="64" height="26" rx="5" fill="#eff6ff"/>' +
+          '<text x="112" y="69" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">USB 3.2</text>' +
+          '<circle cx="158" cy="65" r="7" fill="none" stroke="#bfdbfe" stroke-width="2.5"/>' +
+        '</svg>',
+      hub:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<path d="M24 65 H56" stroke="#334155" stroke-width="6" stroke-linecap="round"/>' +
+          '<rect x="56" y="42" width="136" height="46" rx="10" fill="#0f172a" stroke="#2563eb" stroke-width="2.5"/>' +
+          '<rect x="70" y="54" width="20" height="22" rx="3" fill="#38bdf8"/>' +
+          '<rect x="98" y="54" width="20" height="22" rx="3" fill="#38bdf8"/>' +
+          '<rect x="126" y="54" width="20" height="22" rx="3" fill="#38bdf8"/>' +
+          '<rect x="154" y="54" width="20" height="22" rx="3" fill="#38bdf8"/>' +
+        '</svg>',
+      stand:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<polygon points="42,42 178,74 170,84 36,52" fill="#94a3b8"/>' +
+          '<polygon points="62,58 148,78 132,102 52,82" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>' +
+          '<line x1="78" y1="54" x2="96" y2="92" stroke="#475569" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="146" y1="70" x2="122" y2="98" stroke="#475569" stroke-width="5" stroke-linecap="round"/>' +
+          '<rect x="44" y="100" width="128" height="7" rx="3.5" fill="#1e293b"/>' +
+        '</svg>'
+    };
+
     var PRODUCTS = [
       {
         id: "ssd-512",
@@ -458,7 +527,7 @@
         desc: "Penyimpanan internal berkecepatan tinggi untuk booting sistem operasi dan aplikasi berat.",
         price: 585000,
         oldPrice: 650000,
-        img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.ssd
       },
       {
         id: "kb-65",
@@ -470,7 +539,7 @@
         desc: "Tata letak ringkas hemat ruang meja, empuk untuk mengetik laporan maupun coding.",
         price: 340000,
         oldPrice: 390000,
-        img: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.keyboard
       },
       {
         id: "mouse-wl",
@@ -482,7 +551,7 @@
         desc: "Mouse nirkabel presisi tinggi dengan tombol senyap dan baterai tahan lama.",
         price: 145000,
         oldPrice: 0,
-        img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.mouse
       },
       {
         id: "fd-64",
@@ -494,7 +563,7 @@
         desc: "Praktis untuk menyimpan file tugas sekolah, installer sistem operasi, dan dokumen penting.",
         price: 85000,
         oldPrice: 100000,
-        img: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.flashdisk
       },
       {
         id: "hub-4p",
@@ -506,7 +575,7 @@
         desc: "Menambah 4 port USB sekaligus pada laptop tipis tanpa perlu instalasi driver.",
         price: 95000,
         oldPrice: 0,
-        img: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.hub
       },
       {
         id: "stand-lp",
@@ -518,7 +587,7 @@
         desc: "Menyangga laptop agar posisi layar sejajar mata dan sirkulasi udara bawah tetap lancar.",
         price: 120000,
         oldPrice: 0,
-        img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+        art: ARTWORK.stand
       }
     ];
 
@@ -566,20 +635,6 @@
       setFilter("Semua");
     }
 
-    function hideBrokenImg(imgEl, labelText) {
-      if (!imgEl || !imgEl.parentNode) return;
-      imgEl.style.display = "none";
-      if (!imgEl.parentNode.querySelector(".img-fallback-txt")) {
-        var span = document.createElement("span");
-        span.className = "img-fallback-txt";
-        span.style.fontWeight = "800";
-        span.style.color = "#1e40af";
-        span.style.fontSize = "0.95rem";
-        span.textContent = labelText;
-        imgEl.parentNode.appendChild(span);
-      }
-    }
-
     function renderGrid() {
       var grid = document.getElementById("productGrid");
       if (!grid) return;
@@ -622,7 +677,7 @@
             '<div class="thumb">' +
               (item.promoLabel ? '<span class="badge">' + item.promoLabel + '</span>' : '') +
               '<span class="cat-tag">' + item.cat + '</span>' +
-              '<img src="' + item.img + '" alt="' + item.name + '" onerror="hideBrokenImg(this, \'' + item.name + '\')" />' +
+              item.art +
             '</div>' +
             '<div class="body">' +
               '<h2 class="name">' + item.name + '</h2>' +
