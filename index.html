@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — ArkanTech Store</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --promo: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { border-color: #93c5fd; }
+      50%, 100% { border-color: transparent; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+    }
+    .brand:hover .logo-svg { transform: rotate(-6deg) scale(1.05); }
+    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; transition: transform 0.25s ease; }
+    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; transition: color 0.2s ease; }
+    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .cart-btn-nav {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .cart-btn-nav:hover { transform: translateY(-1px); background: #dbeafe; }
+    .cart-badge {
+      background: var(--primary); color: #fff; font-size: 0.75rem;
+      padding: 1px 7px; border-radius: 999px; display: inline-block;
+    }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 20px 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff; border-radius: 18px; padding: 26px 22px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.28);
+      animation: fadeInDown 0.65s ease both;
+    }
+    @media (max-width: 740px) { .hero { grid-template-columns: 1fr; padding: 22px 18px; } }
+    .slogan-pill {
+      display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
+      color: #bae6fd;
+    }
+    .hero h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 8px; font-weight: 800; }
+    .animated-line {
+      font-size: 0.95rem; font-weight: 700; color: #93c5fd; margin-bottom: 12px; min-height: 1.5em;
+    }
+    #typingText {
+      border-right: 2px solid #93c5fd;
+      padding-right: 4px;
+      animation: blinkCursor 0.85s infinite;
+    }
+    .hero p { color: #e2e8f0; font-size: 0.94rem; margin-bottom: 18px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      padding: 11px 18px; border-radius: 10px; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      border: none; cursor: pointer;
+    }
+    .btn-light { background: #ffffff; color: var(--primary-dark); }
+    .btn-light:hover { background: #eff6ff; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3); }
+
+    .hero-photo-wrap {
+      border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,0.25);
+      background: #1e293b; position: relative; aspect-ratio: 16 / 10;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
+      padding: 16px 12px 10px; font-size: 0.8rem; color: #f8fafc; font-weight: 600;
+    }
+
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+    }
+    .sec-head h2 { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .sec-head a { font-size: 0.88rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: transform 0.2s ease; }
+    .sec-head a:hover { transform: translateX(3px); }
+
+    .promo-strip {
+      background: linear-gradient(90deg, #fef2f2, #fff1f2);
+      border: 1px solid #fecdd3; border-radius: 14px; padding: 16px 18px;
+      margin-bottom: 24px; display: flex; justify-content: space-between;
+      align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .promo-tag {
+      background: var(--promo); color: #fff; font-size: 0.75rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 6px; display: inline-block; margin-bottom: 4px;
+      animation: pulseBadge 2s infinite;
+    }
+    .promo-strip h3 { font-size: 1.05rem; color: #881337; }
+    .promo-strip p { font-size: 0.86rem; color: #9f1239; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08); }
+    .p-img { height: 175px; background: #e2e8f0; position: relative; overflow: hidden; }
+    .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .card:hover .p-img img { transform: scale(1.06); }
+    .badge-promo {
+      position: absolute; top: 10px; right: 10px; background: var(--promo); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; z-index: 2;
+      animation: pulseBadge 2.2s infinite;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; }
+    .spec-txt { font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
+    .desc-txt { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .price-now { font-size: 1.12rem; font-weight: 800; color: var(--text); }
+    .price-old { font-size: 0.82rem; color: #94a3b8; text-decoration: line-through; }
+
+    .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .nav-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; text-decoration: none; color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .nav-card:hover { transform: translateY(-3px); border-color: var(--primary); background: #f8fafc; }
+    .nav-card h3 { font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
+    .nav-card p { font-size: 0.84rem; color: var(--muted); }
+
+    footer {
+      text-align: center; padding: 22px 16px; font-size: 0.85rem;
+      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#2563eb"/>
+          <path d="M11 27L17.5 13H22.5L29 27H24.8L23.5 24H16.5L15.2 27H11ZM17.8 20.8H22.2L20 15.8L17.8 20.8Z" fill="white"/>
+        </svg>
+        <span>ArkanTech Store</span>
+      </a>
+      <nav aria-label="Menu Utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="tentang.html">Tentang Usaha</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="produk.html#keranjang" class="cart-btn-nav">🛒 Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="slogan-pill">⚡ "Cepat, Jelas Spesifikasinya, Siap Pakai"</span>
+        <h1>ArkanTech Store</h1>
+        <div class="animated-line">Keunggulan: <span id="typingText"></span></div>
+        <p>Toko komputer dan aksesoris di <strong>Perum Citra Karawang Megah</strong> untuk kebutuhan upgrade laptop, praktik TKJ, dan kerja harian dengan spesifikasi transparan dan pemesanan instan via WhatsApp.</p>
+        <div class="actions">
+          <a href="produk.html" class="btn btn-light">Jelajahi Katalog Produk →</a>
+          <a id="waHero" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 Tanya Admin WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Setup Komputer dan Aksesoris ArkanTech Store" />
+        <div class="hero-caption">✓ Perum Citra Karawang Megah • Siap Kirim & COD</div>
+      </div>
+    </section>
+
+    <section class="promo-strip reveal">
+      <div>
+        <span class="promo-tag">PROMO PELAJAR & PRAKTIK</span>
+        <h3>Diskon Spesial Upgrade SSD & Aksesoris Minggu Ini!</h3>
+        <p>Potongan harga langsung untuk paket penyimpanan & aksesoris kerja harian.</p>
+      </div>
+      <a href="produk.html" class="btn btn-light" style="border:1px solid #fecdd3; color:#be123c;">Lihat Harga Promo</a>
+    </section>
+
+    <div class="sec-head reveal">
+      <h2>Produk Paling Dicari</h2>
+      <a href="produk.html">Lihat Semua 6 Produk →</a>
+    </div>
+    <section class="grid-3">
+      <article class="card reveal">
+        <div class="p-img">
+          <span class="badge-promo">PROMO</span>
+          <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="SSD NVMe 512GB Gen3" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>SSD NVMe 512GB Gen3</h3>
+            <div class="spec-txt">PCIe Gen3 x4 • Read 3.200 MB/s</div>
+            <p class="desc-txt">Mempercepat booting laptop/PC hingga 5x lipat dibanding harddisk biasa.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price-now">Rp 585.000</span>
+              <span class="price-old">Rp 650.000</span>
+            </div>
+            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="p-img">
+          <span class="badge-promo">TERLARIS</span>
+          <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80" alt="Keyboard Mechanical 65%" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Keyboard Mechanical 65%</h3>
+            <div class="spec-txt">68 Tombol • Red Switch • Kabel USB-C</div>
+            <p class="desc-txt">Desain ringkas hemat ruang meja, nyaman untuk mengetik dan coding.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price-now">Rp 340.000</span>
+              <span class="price-old">Rp 390.000</span>
+            </div>
+            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" alt="Mouse Wireless Dual-Mode" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Mouse Wireless Dual-Mode</h3>
+            <div class="spec-txt">2.4GHz USB + Bluetooth • Silent Click</div>
+            <p class="desc-txt">Tombol senyap tidak berisik saat dipakai di kelas maupun ruang kerja.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price-now">Rp 145.000</span>
+            </div>
+            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="sec-head reveal">
+      <h2>Menu Informasi Toko</h2>
+    </div>
+    <section class="nav-cards reveal">
+      <a href="tentang.html" class="nav-card">
+        <h3>🏢 Tentang Usaha</h3>
+        <p>Kenali profil ArkanTech Store, alasan memilih usaha, keunggulan layanan, dan target pelanggan.</p>
+      </a>
+      <a href="produk.html" class="nav-card">
+        <h3>🛍️ Katalog & Keranjang</h3>
+        <p>Lihat 6 produk lengkap beserta foto, spesifikasi, promo, dan fitur keranjang hitung otomatis.</p>
+      </a>
+      <a href="kontak.html" class="nav-card">
+        <h3>📞 Kontak & Pemesanan</h3>
+        <p>Lokasi Perum Citra Karawang Megah, jam operasional, dan formulir pemesanan cepat via WhatsApp.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
+  </footer>
+
+  <script>
+    const WA_NUMBER = "6281400585918";
+    document.getElementById("waHero").href =
+      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo ArkanTech Store, saya ingin bertanya tentang produk komputer & aksesoris.")}`;
+
+    const savedCart = JSON.parse(localStorage.getItem("arkantech_cart") || "[]");
+    document.getElementById("navCartCount").textContent = savedCart.reduce((sum, item) => sum + item.qty, 0);
+
+    const phrases = [
+      "Spesifikasi Jelas & Jujur",
+      "Siap Pakai untuk Belajar & Kerja",
+      "Bisa COD di Perum Citra Karawang Megah",
+      "Pemesanan Cepat via WhatsApp"
+    ];
+    const typingEl = document.getElementById("typingText");
+    let pIdx = 0, cIdx = 0, isDeleting = false;
+
+    function typeLoop() {
+      const current = phrases[pIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) {
+          isDeleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 45 : 80);
+    }
+    typeLoop();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak & Pemesanan — ArkanTech Store</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+    }
+    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
+    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; }
+    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .cart-btn-nav {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cart-badge { background: var(--primary); color: #fff; font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 22px 16px; }
+    .page-head { margin-bottom: 18px; }
+    .page-head h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+    .page-head p { font-size: 0.92rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h2 { font-size: 1.12rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .info-item { margin-bottom: 12px; font-size: 0.92rem; color: var(--muted); }
+    .info-item strong { color: var(--text); display: block; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.9rem; outline: none; background: #fff;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 12px 16px; border-radius: 10px; border: none;
+      background: var(--wa); color: #fff; font-weight: 700; font-size: 0.94rem;
+      text-decoration: none; cursor: pointer; transition: 0.2s;
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    footer {
+      text-align: center; padding: 22px 16px; font-size: 0.85rem;
+      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#2563eb"/>
+          <path d="M11 27L17.5 13H22.5L29 27H24.8L23.5 24H16.5L15.2 27H11ZM17.8 20.8H22.2L20 15.8L17.8 20.8Z" fill="white"/>
+        </svg>
+        <span>ArkanTech Store</span>
+      </a>
+      <nav aria-label="Menu Utama">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang Usaha</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html" class="active">Kontak</a>
+        <a href="produk.html#keranjang" class="cart-btn-nav">🛒 Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Kontak & Pemesanan</h1>
+      <p>Hubungi admin kami atau isi formulir pemesanan cepat di bawah ini untuk langsung terhubung ke WhatsApp.</p>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>📍 Informasi Toko</h2>
+        <div class="info-item">
+          <strong>Nama Usaha</strong>
+          ArkanTech Store (Toko Komputer & Aksesoris)
+        </div>
+        <div class="info-item">
+          <strong>WhatsApp Layanan</strong>
+          0814-0058-5918
+        </div>
+        <div class="info-item">
+          <strong>Alamat / Lokasi Layanan</strong>
+          Perum Citra Karawang Megah (Melayani COD & Kirim Paket)
+        </div>
+        <div class="info-item">
+          <strong>Jam Operasional</strong>
+          Senin – Sabtu, Pukul 09.00 – 20.00 WIB
+        </div>
+        <div class="info-item">
+          <strong>Alur Pemesanan</strong>
+          1. Pilih produk di halaman Katalog atau lewat form di samping.<br/>
+          2. Konfirmasi stok & metode pengambilan via WhatsApp.<br/>
+          3. Pembayaran saat barang dicek (COD) atau transfer.
+        </div>
+        <a id="directWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa" style="margin-top:8px;">
+          💬 Chat Langsung Admin WhatsApp
+        </a>
+      </section>
+
+      <section class="card">
+        <h2>📝 Formulir Pemesanan Cepat</h2>
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="buyerName">Nama Pembeli</label>
+            <input type="text" id="buyerName" class="form-control" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label for="productSelect">Pilih Produk</label>
+            <select id="productSelect" class="form-control">
+              <option value="SSD NVMe 512GB Gen3 - Rp 585.000">SSD NVMe 512GB Gen3 — Rp 585.000</option>
+              <option value="Keyboard Mechanical 65% - Rp 340.000">Keyboard Mechanical 65% — Rp 340.000</option>
+              <option value="Mouse Wireless Ergonomis - Rp 145.000">Mouse Wireless Ergonomis — Rp 145.000</option>
+              <option value="Flashdisk USB 3.2 64GB - Rp 85.000">Flashdisk USB 3.2 64GB — Rp 85.000</option>
+              <option value="USB Hub 4-Port USB 3.0 - Rp 95.000">USB Hub 4-Port USB 3.0 — Rp 95.000</option>
+              <option value="Stand Laptop Aluminium - Rp 120.000">Stand Laptop Aluminium — Rp 120.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderQty">Jumlah Unit</label>
+            <input type="number" id="orderQty" class="form-control" min="1" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="deliveryMethod">Metode Pengambilan / Pengiriman</label>
+            <select id="deliveryMethod" class="form-control">
+              <option value="COD (Perum Citra Karawang Megah & Sekitarnya)">COD (Perum Citra Karawang Megah & Sekitarnya)</option>
+              <option value="Ambil Langsung di Lokasi">Ambil Langsung di Lokasi</option>
+              <option value="Kirim Kurir / Ekspedisi">Kirim Kurir / Ekspedisi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderNote">Catatan Tambahan (Opsional)</label>
+            <textarea id="orderNote" class="form-control" rows="2" placeholder="Contoh: Minta dicek sebelum dikirim..."></textarea>
+          </div>
+          <button type="submit" class="btn-wa">🚀 Kirim Pesanan ke WhatsApp</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
+  </footer>
+
+  <script>
+    const WA_NUMBER = "6281400585918";
+
+    const savedCart = JSON.parse(localStorage.getItem("arkantech_cart") || "[]");
+    document.getElementById("navCartCount").textContent = savedCart.reduce((s, i) => s + i.qty, 0);
+
+    document.getElementById("directWaBtn").href =
+      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo ArkanTech Store (Perum Citra Karawang Megah), saya ingin berkonsultasi mengenai produk.")}`;
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nama = document.getElementById("buyerName").value.trim();
+      const produk = document.getElementById("productSelect").value;
+      const jumlah = document.getElementById("orderQty").value;
+      const metode = document.getElementById("deliveryMethod").value;
+      const catatan = document.getElementById("orderNote").value.trim() || "-";
+
+      const pesan = `Halo ArkanTech Store (Perum Citra Karawang Megah), saya ingin melakukan pemesanan:\n\n` +
+        `• Nama: ${nama}\n` +
+        `• Produk: ${produk}\n` +
+        `• Jumlah: ${jumlah} unit\n` +
+        `• Metode: ${metode}\n` +
+        `• Catatan: ${catatan}\n\nTerima kasih!`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>

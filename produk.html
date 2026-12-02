@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Produk — ArkanTech Store</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --promo: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+    }
+    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
+    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; }
+    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .cart-btn-nav {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cart-badge {
+      background: var(--primary); color: #fff; font-size: 0.75rem;
+      padding: 1px 7px; border-radius: 999px; display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 20px 16px; }
+    .page-head { margin-bottom: 16px; }
+    .page-head h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+    .page-head p { font-size: 0.92rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+      background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .search-input {
+      flex: 1; min-width: 210px; padding: 9px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.9rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .f-btn {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .f-btn.promo-btn.active { background: var(--promo); border-color: var(--promo); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .item:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .thumb {
+      height: 185px; background: #dbeafe; position: relative;
+      border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 10px; left: 10px; background: var(--promo); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+    }
+    .cat-tag {
+      position: absolute; bottom: 8px; right: 10px; background: rgba(15, 23, 42, 0.8);
+      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .name { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .spec { font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
+    .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .price-box { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .price { font-size: 1.14rem; font-weight: 800; color: var(--text); }
+    .old-price { font-size: 0.82rem; color: #94a3b8; text-decoration: line-through; }
+    .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 0.82rem;
+      text-align: center; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-cart { background: #eff6ff; color: var(--primary-dark); border: 1px solid #bfdbfe; }
+    .btn-cart:hover { background: #dbeafe; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    .empty-box {
+      grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; text-align: center; color: var(--muted);
+    }
+
+    .cart-panel {
+      background: var(--card); border: 2px solid #bfdbfe; border-radius: 16px; padding: 20px;
+    }
+    .cart-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .cart-head h2 { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+    .clear-btn { background: none; border: none; color: var(--promo); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .cart-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; flex-wrap: wrap;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #fff; font-weight: 800; cursor: pointer;
+    }
+    .cart-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .total-txt { font-size: 1.15rem; font-weight: 800; }
+    .notif-box {
+      margin-top: 12px; font-size: 0.86rem; font-weight: 600; color: #1d4ed8; min-height: 20px;
+    }
+
+    footer {
+      text-align: center; padding: 22px 16px; font-size: 0.85rem;
+      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#2563eb"/>
+          <path d="M11 27L17.5 13H22.5L29 27H24.8L23.5 24H16.5L15.2 27H11ZM17.8 20.8H22.2L20 15.8L17.8 20.8Z" fill="white"/>
+        </svg>
+        <span>ArkanTech Store</span>
+      </a>
+      <nav aria-label="Menu Utama">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang Usaha</a>
+        <a href="produk.html" class="active">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="#keranjang" class="cart-btn-nav">Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Katalog Produk Komputer & Aksesoris</h1>
+      <p>Cari nama produk, tekan filter Promo/Kategori, dan tambahkan barang ke keranjang belanja.</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari produk (misal: SSD, Keyboard, Mouse)..." oninput="handleSearch(this.value)" />
+      <div class="filter-group">
+        <button type="button" class="f-btn active" id="btn-Semua" onclick="setFilter('Semua')">Semua</button>
+        <button type="button" class="f-btn promo-btn" id="btn-Promo" onclick="setFilter('Promo')">Promo</button>
+        <button type="button" class="f-btn" id="btn-Penyimpanan" onclick="setFilter('Penyimpanan')">Penyimpanan</button>
+        <button type="button" class="f-btn" id="btn-Input" onclick="setFilter('Input')">Keyboard & Mouse</button>
+        <button type="button" class="f-btn" id="btn-Aksesoris" onclick="setFilter('Aksesoris')">Aksesoris</button>
+      </div>
+    </div>
+
+    <section class="grid" id="productGrid"></section>
+
+    <section class="cart-panel" id="keranjang">
+      <div class="cart-head">
+        <h2>Keranjang Belanja Anda</h2>
+        <button type="button" class="clear-btn" onclick="clearCart()">Kosongkan Keranjang</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-footer">
+        <div class="total-txt">Total Estimasi: <span id="cartTotal">Rp 0</span></div>
+        <button type="button" class="btn btn-wa" style="padding:11px 20px; font-size:0.92rem;" onclick="checkoutWA()">
+          Checkout Semua via WhatsApp
+        </button>
+      </div>
+      <div class="notif-box" id="notifBox"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
+  </footer>
+
+  <script>
+    var WA_NUMBER = "6281400585918";
+
+    var PRODUCTS = [
+      {
+        id: "ssd-512",
+        name: "SSD NVMe 512GB Gen3",
+        cat: "Penyimpanan",
+        isPromo: true,
+        promoLabel: "DISKON 10%",
+        spec: "PCIe Gen3 x4 • Baca s.d. 3.200 MB/s",
+        desc: "Penyimpanan internal berkecepatan tinggi untuk booting sistem operasi dan aplikasi berat.",
+        price: 585000,
+        oldPrice: 650000,
+        img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "kb-65",
+        name: "Keyboard Mechanical 65%",
+        cat: "Input",
+        isPromo: true,
+        promoLabel: "PROMO TERLARIS",
+        spec: "68 Tombol • Red Switch • Kabel USB-C",
+        desc: "Tata letak ringkas hemat ruang meja, empuk untuk mengetik laporan maupun coding.",
+        price: 340000,
+        oldPrice: 390000,
+        img: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "mouse-wl",
+        name: "Mouse Wireless Ergonomis",
+        cat: "Input",
+        isPromo: false,
+        promoLabel: "",
+        spec: "2.4GHz USB + Bluetooth • Silent Click",
+        desc: "Mouse nirkabel presisi tinggi dengan tombol senyap dan baterai tahan lama.",
+        price: 145000,
+        oldPrice: 0,
+        img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "fd-64",
+        name: "Flashdisk USB 3.2 64GB",
+        cat: "Penyimpanan",
+        isPromo: true,
+        promoLabel: "PROMO HEMAT",
+        spec: "USB 3.2 Gen 1 • Bodi Metal • Kapasitas 64GB",
+        desc: "Praktis untuk menyimpan file tugas sekolah, installer sistem operasi, dan dokumen penting.",
+        price: 85000,
+        oldPrice: 100000,
+        img: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "hub-4p",
+        name: "USB Hub 4-Port USB 3.0",
+        cat: "Aksesoris",
+        isPromo: false,
+        promoLabel: "",
+        spec: "4x Port USB 3.0 High Speed • Plug & Play",
+        desc: "Menambah 4 port USB sekaligus pada laptop tipis tanpa perlu instalasi driver.",
+        price: 95000,
+        oldPrice: 0,
+        img: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "stand-lp",
+        name: "Stand Laptop Aluminium",
+        cat: "Aksesoris",
+        isPromo: false,
+        promoLabel: "",
+        spec: "Material Aluminium Alloy • Lipat • Anti-Slip",
+        desc: "Menyangga laptop agar posisi layar sejajar mata dan sirkulasi udara bawah tetap lancar.",
+        price: 120000,
+        oldPrice: 0,
+        img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    var activeFilter = "Semua";
+    var searchText = "";
+    var cartItems = [];
+
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function setNotif(teks) {
+      var box = document.getElementById("notifBox");
+      if (box) box.textContent = teks;
+    }
+
+    function setFilter(kategori) {
+      activeFilter = kategori;
+      var keys = ["Semua", "Promo", "Penyimpanan", "Input", "Aksesoris"];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById("btn-" + keys[i]);
+        if (btn) {
+          if (keys[i] === kategori) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        }
+      }
+      renderGrid();
+    }
+
+    function handleSearch(val) {
+      searchText = (val || "").toLowerCase().trim();
+      renderGrid();
+    }
+
+    function resetSearchAndFilter() {
+      searchText = "";
+      var inp = document.getElementById("searchInput");
+      if (inp) inp.value = "";
+      setFilter("Semua");
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById("productGrid");
+      if (!grid) return;
+
+      var hasil = [];
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        var p = PRODUCTS[i];
+        var cocokKategori =
+          activeFilter === "Semua" ||
+          (activeFilter === "Promo" && p.isPromo === true) ||
+          p.cat === activeFilter;
+
+        var gabunganTeks = (p.name + " " + p.cat + " " + p.spec + " " + p.desc + " " + p.promoLabel).toLowerCase();
+        var cocokCari = !searchText || gabunganTeks.indexOf(searchText) !== -1;
+
+        if (cocokKategori && cocokCari) {
+          hasil.push(p);
+        }
+      }
+
+      if (hasil.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-box">' +
+            '<p style="font-weight:700; color:#0f172a; margin-bottom:6px;">Produk tidak ditemukan.</p>' +
+            '<p style="font-size:0.88rem; margin-bottom:12px;">Coba kata kunci lain atau tampilkan semua produk.</p>' +
+            '<button type="button" class="f-btn active" onclick="resetSearchAndFilter()">Tampilkan Semua</button>' +
+          '</div>';
+        return;
+      }
+
+      var html = "";
+      for (var j = 0; j < hasil.length; j++) {
+        var item = hasil[j];
+        var pesanSatuan = encodeURIComponent(
+          "Halo ArkanTech Store (Perum Citra Karawang Megah), saya ingin memesan: " +
+          item.name + " (" + formatRupiah(item.price) + ")"
+        );
+        html +=
+          '<article class="item">' +
+            '<div class="thumb">' +
+              (item.promoLabel ? '<span class="badge">' + item.promoLabel + '</span>' : '') +
+              '<span class="cat-tag">' + item.cat + '</span>' +
+              '<img src="' + item.img + '" alt="' + item.name + '" />' +
+            '</div>' +
+            '<div class="body">' +
+              '<h2 class="name">' + item.name + '</h2>' +
+              '<div class="spec">' + item.spec + '</div>' +
+              '<p class="desc">' + item.desc + '</p>' +
+              '<div class="price-box">' +
+                '<span class="price">' + formatRupiah(item.price) + '</span>' +
+                (item.oldPrice ? '<span class="old-price">' + formatRupiah(item.oldPrice) + '</span>' : '') +
+              '</div>' +
+              '<div class="btn-group">' +
+                '<button type="button" class="btn btn-cart" onclick="addCart(\'' + item.id + '\')">+ Keranjang</button>' +
+                '<a class="btn btn-wa" href="https://wa.me/' + WA_NUMBER + '?text=' + pesanSatuan + '" target="_blank" rel="noopener">Pesan WA</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function addCart(id) {
+      var produk = null;
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        if (PRODUCTS[i].id === id) {
+          produk = PRODUCTS[i];
+          break;
+        }
+      }
+      if (!produk) return;
+
+      var ada = false;
+      for (var j = 0; j < cartItems.length; j++) {
+        if (cartItems[j].id === id) {
