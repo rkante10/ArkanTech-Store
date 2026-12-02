@@ -17,173 +17,266 @@
       --wa-dark: #15803d;
       --promo: #dc2626;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to { opacity: 1; transform: translateY(0); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
-    @keyframes pulseBadge {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-    @keyframes blinkCursor {
-      0%, 49% { border-color: #93c5fd; }
-      50%, 100% { border-color: transparent; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
     .nav-wrap {
-      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 1.1rem;
     }
-    .brand:hover .logo-svg { transform: rotate(-6deg) scale(1.05); }
-    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; transition: transform 0.25s ease; }
-    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
-    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; transition: color 0.2s ease; }
-    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
-    .cart-btn-nav {
-      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-      display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s ease, background 0.2s ease;
+    .logo-svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
     }
-    .cart-btn-nav:hover { transform: translateY(-1px); background: #dbeafe; }
-    .cart-badge {
-      background: var(--primary); color: #fff; font-size: 0.75rem;
-      padding: 1px 7px; border-radius: 999px; display: inline-block;
+    nav {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
-
-    main { max-width: 1020px; margin: 0 auto; padding: 20px 16px; }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-      color: #fff; border-radius: 18px; padding: 26px 22px; margin-bottom: 24px;
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center;
-      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.28);
-      animation: fadeInDown 0.65s ease both;
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 4px;
     }
-    @media (max-width: 740px) { .hero { grid-template-columns: 1fr; padding: 22px 18px; } }
-    .slogan-pill {
-      display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
-      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
-      color: #bae6fd;
+    nav a.active,
+    nav a:hover {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
     }
-    .hero h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 8px; font-weight: 800; }
-    .animated-line {
-      font-size: 0.95rem; font-weight: 700; color: #93c5fd; margin-bottom: 12px; min-height: 1.5em;
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
     }
-    #typingText {
-      border-right: 2px solid #93c5fd;
-      padding-right: 4px;
-      animation: blinkCursor 0.85s infinite;
+    .map-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
-    .hero p { color: #e2e8f0; font-size: 0.94rem; margin-bottom: 18px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .map-frame-wrap {
+      width: 100%;
+      height: 300px;
+      background: #dbeafe;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .map-caption {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #ffffff;
+    }
+    .map-caption h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .map-caption p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; font-weight: 700; font-size: 0.92rem;
-      padding: 11px 18px; border-radius: 10px; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      border: none; cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
     }
-    .btn-light { background: #ffffff; color: var(--primary-dark); }
-    .btn-light:hover { background: #eff6ff; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
-    .btn-wa { background: var(--wa); color: #fff; }
-    .btn-wa:hover { background: var(--wa-dark); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3); }
-
-    .hero-photo-wrap {
-      border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,0.25);
-      background: #1e293b; position: relative; aspect-ratio: 16 / 10;
-      animation: floatSlow 4.5s ease-in-out infinite;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
     }
-    .hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
-      padding: 16px 12px 10px; font-size: 0.8rem; color: #f8fafc; font-weight: 600;
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
     }
-
-    .sec-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+    .btn-outline {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 0.84rem;
+      padding: 8px 12px;
     }
-    .sec-head h2 { font-size: 1.25rem; font-weight: 800; color: var(--text); }
-    .sec-head a { font-size: 0.88rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: transform 0.2s ease; }
-    .sec-head a:hover { transform: translateX(3px); }
-
-    .promo-strip {
-      background: linear-gradient(90deg, #fef2f2, #fff1f2);
-      border: 1px solid #fecdd3; border-radius: 14px; padding: 16px 18px;
-      margin-bottom: 24px; display: flex; justify-content: space-between;
-      align-items: center; gap: 14px; flex-wrap: wrap;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .promo-tag {
-      background: var(--promo); color: #fff; font-size: 0.75rem; font-weight: 800;
-      padding: 3px 9px; border-radius: 6px; display: inline-block; margin-bottom: 4px;
-      animation: pulseBadge 2s infinite;
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
     }
-    .promo-strip h3 { font-size: 1.05rem; color: #881337; }
-    .promo-strip p { font-size: 0.86rem; color: #9f1239; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      display: flex; flex-direction: column; justify-content: space-between;
+    .section-head a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08); }
-    .p-img { height: 175px; background: #e2e8f0; position: relative; overflow: hidden; }
-    .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
-    .card:hover .p-img img { transform: scale(1.06); }
-    .badge-promo {
-      position: absolute; top: 10px; right: 10px; background: var(--promo); color: #fff;
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; z-index: 2;
-      animation: pulseBadge 2.2s infinite;
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
     }
-    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-    .card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; }
-    .spec-txt { font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-bottom: 6px; }
-    .desc-txt { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-    .price-now { font-size: 1.12rem; font-weight: 800; color: var(--text); }
-    .price-old { font-size: 0.82rem; color: #94a3b8; text-decoration: line-through; }
-
-    .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .nav-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; text-decoration: none; color: var(--text);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    .home-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .nav-card:hover { transform: translateY(-3px); border-color: var(--primary); background: #f8fafc; }
-    .nav-card h3 { font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
-    .nav-card p { font-size: 0.84rem; color: var(--muted); }
-
+    .home-thumb {
+      height: 170px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .home-thumb svg {
+      width: 100%;
+      height: 100%;
+      max-width: 210px;
+      max-height: 130px;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--promo);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .cat-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .home-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .home-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .home-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    .home-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sticky-anon-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+    .sticky-anon {
+      position: sticky;
+      bottom: 16px;
+      z-index: 20;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      pointer-events: none;
+    }
     footer {
-      text-align: center; padding: 22px 16px; font-size: 0.85rem;
-      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      margin-top: 28px;
     }
   </style>
 </head>
@@ -202,122 +295,42 @@
         <a href="tentang.html">Tentang Usaha</a>
         <a href="produk.html">Produk</a>
         <a href="kontak.html">Kontak</a>
-        <a href="produk.html#keranjang" class="cart-btn-nav">🛒 Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div>
-        <span class="slogan-pill">⚡ "Cepat, Jelas Spesifikasinya, Siap Pakai"</span>
-        <h1>ArkanTech Store</h1>
-        <div class="animated-line">Keunggulan: <span id="typingText"></span></div>
-        <p>Toko komputer dan aksesoris di <strong>Perum Citra Karawang Megah</strong> untuk kebutuhan upgrade laptop, praktik TKJ, dan kerja harian dengan spesifikasi transparan dan pemesanan instan via WhatsApp.</p>
-        <div class="actions">
-          <a href="produk.html" class="btn btn-light">Jelajahi Katalog Produk →</a>
-          <a id="waHero" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 Tanya Admin WhatsApp</a>
+    <section class="map-hero" aria-label="Peta Lokasi Usaha">
+      <div class="map-frame-wrap">
+        <iframe
+          title="Peta Lokasi Perum Citra Karawang Megah"
+          src="https://www.google.com/maps?q=Perum+Citra+Karawang+Megah,+Kondangjaya,+Karawang+Timur,+Karawang&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="map-caption">
+        <div>
+          <h1>ArkanTech Store — Lokasi Usaha</h1>
+          <p>Perum Citra Karawang Megah, Kondangjaya, Kec. Karawang Tim., Karawang, Jawa Barat 41371</p>
+        </div>
+        <div class="hero-actions">
+          <a href="produk.html" class="btn btn-primary">Lihat Produk</a>
+          <a href="https://wa.me/6281400585918?text=Halo%20ArkanTech%20Store%20(Perum%20Citra%20Karawang%20Megah)%2C%20saya%20ingin%20bertanya%20seputar%20produk." target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
         </div>
       </div>
-      <div class="hero-photo-wrap">
-        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Setup Komputer dan Aksesoris ArkanTech Store" />
-        <div class="hero-caption">✓ Perum Citra Karawang Megah • Siap Kirim & COD</div>
-      </div>
     </section>
 
-    <section class="promo-strip reveal">
-      <div>
-        <span class="promo-tag">PROMO PELAJAR & PRAKTIK</span>
-        <h3>Diskon Spesial Upgrade SSD & Aksesoris Minggu Ini!</h3>
-        <p>Potongan harga langsung untuk paket penyimpanan & aksesoris kerja harian.</p>
-      </div>
-      <a href="produk.html" class="btn btn-light" style="border:1px solid #fecdd3; color:#be123c;">Lihat Harga Promo</a>
-    </section>
-
-    <div class="sec-head reveal">
-      <h2>Produk Paling Dicari</h2>
-      <a href="produk.html">Lihat Semua 6 Produk →</a>
+    <div class="section-head">
+      <h2>Produk Unggulan</h2>
+      <a href="produk.html">Lihat Katalog Lengkap &rarr;</a>
     </div>
-    <section class="grid-3">
-      <article class="card reveal">
-        <div class="p-img">
-          <span class="badge-promo">PROMO</span>
-          <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="SSD NVMe 512GB Gen3" />
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>SSD NVMe 512GB Gen3</h3>
-            <div class="spec-txt">PCIe Gen3 x4 • Read 3.200 MB/s</div>
-            <p class="desc-txt">Mempercepat booting laptop/PC hingga 5x lipat dibanding harddisk biasa.</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price-now">Rp 585.000</span>
-              <span class="price-old">Rp 650.000</span>
-            </div>
-            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
-          </div>
-        </div>
-      </article>
 
-      <article class="card reveal">
-        <div class="p-img">
-          <span class="badge-promo">TERLARIS</span>
-          <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80" alt="Keyboard Mechanical 65%" />
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Keyboard Mechanical 65%</h3>
-            <div class="spec-txt">68 Tombol • Red Switch • Kabel USB-C</div>
-            <p class="desc-txt">Desain ringkas hemat ruang meja, nyaman untuk mengetik dan coding.</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price-now">Rp 340.000</span>
-              <span class="price-old">Rp 390.000</span>
-            </div>
-            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
-          </div>
-        </div>
-      </article>
+    <section class="featured-grid" id="homeProductGrid"></section>
 
-      <article class="card reveal">
-        <div class="p-img">
-          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" alt="Mouse Wireless Dual-Mode" />
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Mouse Wireless Dual-Mode</h3>
-            <div class="spec-txt">2.4GHz USB + Bluetooth • Silent Click</div>
-            <p class="desc-txt">Tombol senyap tidak berisik saat dipakai di kelas maupun ruang kerja.</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price-now">Rp 145.000</span>
-            </div>
-            <a href="produk.html" class="btn btn-light" style="width:100%; border:1px solid #cbd5e1;">Lihat di Katalog</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <div class="sec-head reveal">
-      <h2>Menu Informasi Toko</h2>
+    <div class="sticky-anon-wrap">
+      <div class="sticky-anon">create by anonim</div>
     </div>
-    <section class="nav-cards reveal">
-      <a href="tentang.html" class="nav-card">
-        <h3>🏢 Tentang Usaha</h3>
-        <p>Kenali profil ArkanTech Store, alasan memilih usaha, keunggulan layanan, dan target pelanggan.</p>
-      </a>
-      <a href="produk.html" class="nav-card">
-        <h3>🛍️ Katalog & Keranjang</h3>
-        <p>Lihat 6 produk lengkap beserta foto, spesifikasi, promo, dan fitur keranjang hitung otomatis.</p>
-      </a>
-      <a href="kontak.html" class="nav-card">
-        <h3>📞 Kontak & Pemesanan</h3>
-        <p>Lokasi Perum Citra Karawang Megah, jam operasional, dan formulir pemesanan cepat via WhatsApp.</p>
-      </a>
-    </section>
   </main>
 
   <footer>
@@ -326,52 +339,96 @@
   </footer>
 
   <script>
-    const WA_NUMBER = "6281400585918";
-    document.getElementById("waHero").href =
-      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo ArkanTech Store, saya ingin bertanya tentang produk komputer & aksesoris.")}`;
+    var ARTWORK = {
+      ssd:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="38" y="28" width="144" height="74" rx="10" fill="#1e293b"/>' +
+          '<rect x="46" y="36" width="128" height="58" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>' +
+          '<rect x="60" y="48" width="38" height="26" rx="4" fill="#2563eb"/>' +
+          '<rect x="108" y="48" width="52" height="12" rx="3" fill="#475569"/>' +
+          '<rect x="108" y="64" width="34" height="10" rx="3" fill="#64748b"/>' +
+          '<rect x="64" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="84" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="104" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<rect x="124" y="102" width="14" height="8" rx="2" fill="#f59e0b"/>' +
+          '<text x="110" y="90" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">NVMe M.2 SSD</text>' +
+        '</svg>',
+      keyboard:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="24" y="34" width="172" height="64" rx="12" fill="#1e293b"/>' +
+          '<rect x="32" y="42" width="156" height="48" rx="8" fill="#334155"/>' +
+          '<rect x="40" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="58" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="76" y="49" width="14" height="12" rx="3" fill="#2563eb"/>' +
+          '<rect x="94" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="112" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="130" y="49" width="14" height="12" rx="3" fill="#f8fafc"/>' +
+          '<rect x="148" y="49" width="32" height="12" rx="3" fill="#e2e8f0"/>' +
+          '<rect x="40" y="66" width="22" height="12" rx="3" fill="#e2e8f0"/>' +
+          '<rect x="66" y="66" width="76" height="12" rx="3" fill="#ffffff"/>' +
+          '<rect x="146" y="66" width="34" height="12" rx="3" fill="#2563eb"/>' +
+        '</svg>',
+      mouse:
+        '<svg viewBox="0 0 220 130" fill="none" aria-hidden="true">' +
+          '<rect x="78" y="20" width="64" height="90" rx="32" fill="#1e293b" stroke="#64748b" stroke-width="3"/>' +
+          '<line x1="110" y1="22" x2="110" y2="56" stroke="#475569" stroke-width="2.5"/>' +
+          '<rect x="105" y="34" width="10" height="18" rx="5" fill="#2563eb"/>' +
+          '<circle cx="110" cy="76" r="5" fill="#38bdf8"/>' +
+        '</svg>'
+    };
 
-    const savedCart = JSON.parse(localStorage.getItem("arkantech_cart") || "[]");
-    document.getElementById("navCartCount").textContent = savedCart.reduce((sum, item) => sum + item.qty, 0);
-
-    const phrases = [
-      "Spesifikasi Jelas & Jujur",
-      "Siap Pakai untuk Belajar & Kerja",
-      "Bisa COD di Perum Citra Karawang Megah",
-      "Pemesanan Cepat via WhatsApp"
-    ];
-    const typingEl = document.getElementById("typingText");
-    let pIdx = 0, cIdx = 0, isDeleting = false;
-
-    function typeLoop() {
-      const current = phrases[pIdx];
-      if (!isDeleting) {
-        typingEl.textContent = current.slice(0, ++cIdx);
-        if (cIdx === current.length) {
-          isDeleting = true;
-          setTimeout(typeLoop, 1500);
-          return;
-        }
-      } else {
-        typingEl.textContent = current.slice(0, --cIdx);
-        if (cIdx === 0) {
-          isDeleting = false;
-          pIdx = (pIdx + 1) % phrases.length;
-        }
+    var HOME_PRODUCTS = [
+      {
+        name: "SSD NVMe 512GB Gen3",
+        cat: "Penyimpanan",
+        badge: "DISKON 10%",
+        desc: "Penyimpanan internal berkecepatan tinggi untuk booting sistem operasi dan aplikasi berat.",
+        price: "Rp 585.000",
+        art: ARTWORK.ssd
+      },
+      {
+        name: "Keyboard Mechanical 65%",
+        cat: "Input",
+        badge: "PROMO TERLARIS",
+        desc: "Tata letak ringkas hemat ruang meja, empuk untuk mengetik laporan maupun coding.",
+        price: "Rp 340.000",
+        art: ARTWORK.keyboard
+      },
+      {
+        name: "Mouse Wireless Ergonomis",
+        cat: "Input",
+        badge: "",
+        desc: "Mouse nirkabel presisi tinggi dengan tombol senyap dan baterai tahan lama.",
+        price: "Rp 145.000",
+        art: ARTWORK.mouse
       }
-      setTimeout(typeLoop, isDeleting ? 45 : 80);
-    }
-    typeLoop();
+    ];
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    (function renderHomeProducts() {
+      var grid = document.getElementById("homeProductGrid");
+      if (!grid) return;
+      var html = "";
+      for (var i = 0; i < HOME_PRODUCTS.length; i++) {
+        var p = HOME_PRODUCTS[i];
+        html +=
+          '<article class="home-card">' +
+            '<div class="home-thumb">' +
+              (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +
+              '<span class="cat-tag">' + p.cat + '</span>' +
+              p.art +
+            '</div>' +
+            '<div class="home-body">' +
+              '<h3 class="home-title">' + p.name + '</h3>' +
+              '<p class="home-desc">' + p.desc + '</p>' +
+              '<div class="home-foot">' +
+                '<span class="price">' + p.price + '</span>' +
+                '<a href="produk.html" class="btn btn-outline">Detail & Order</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
+      grid.innerHTML = html;
+    })();
   </script>
 </body>
 </html>
