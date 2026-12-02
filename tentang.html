@@ -7,67 +7,241 @@
   <style>
     :root {
       --primary: #2563eb;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --primary-dark: #1d4ed8;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --muted: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --wa: #16a34a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.28), transparent 38%),
+        radial-gradient(circle at 75% 82%, rgba(45, 212, 191, 0.24), transparent 40%),
+        linear-gradient(155deg, #e0f2fe 0%, #eff6ff 48%, #f8fafc 100%);
+      background-attachment: fixed;
+    }
     header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      padding: 0 14px;
     }
     .nav-wrap {
-      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 1.1rem;
     }
-    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
-    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
-    nav a { text-decoration: none; color: var(--muted); padding: 6px 4px; }
-    nav a.active, nav a:hover { color: var(--primary); border-bottom: 2px solid var(--primary); }
-    .cart-btn-nav {
-      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-      display: inline-flex; align-items: center; gap: 6px;
+    .logo-svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
     }
-    .cart-badge { background: var(--primary); color: #fff; font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; }
-
-    main { max-width: 1020px; margin: 0 auto; padding: 22px 16px; }
-    .page-title { margin-bottom: 18px; }
-    .page-title h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
-    .page-title p { color: var(--muted); font-size: 0.94rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a.active,
+    nav a:hover {
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.86) 0%, rgba(37, 99, 235, 0.84) 58%, rgba(14, 165, 233, 0.78) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 26px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 38px rgba(29, 78, 216, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+    .banner h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .banner p {
+      color: #f0f9ff;
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--primary); }
-    .card h2 { font-size: 1.08rem; color: var(--primary); margin-bottom: 8px; }
-    .card p, .card li { font-size: 0.92rem; color: var(--muted); }
-    .card ul { padding-left: 18px; margin-top: 6px; }
-    .card li { margin-bottom: 6px; }
-
-    .highlight-box {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border: 1px solid #bfdbfe; border-radius: 14px; padding: 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    .card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .card li {
+      margin-bottom: 6px;
+    }
+    .cta-box {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+    .cta-box h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .cta-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
     .btn-primary {
-      background: var(--primary); color: #fff; text-decoration: none;
-      font-weight: 700; font-size: 0.9rem; padding: 10px 18px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(29, 78, 216, 0.92));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(21, 128, 61, 0.92));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     footer {
-      text-align: center; padding: 22px 16px; font-size: 0.85rem;
-      color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 32px;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-top: 28px;
+    }
+    .creator-badge-pro {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.76) 0%, rgba(30, 58, 138, 0.78) 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+    .creator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      flex-shrink: 0;
+    }
+    .creator-handle {
+      color: #bae6fd;
+      font-weight: 800;
     }
   </style>
 </head>
@@ -86,65 +260,64 @@
         <a href="tentang.html" class="active">Tentang Usaha</a>
         <a href="produk.html">Produk</a>
         <a href="kontak.html">Kontak</a>
-        <a href="produk.html#keranjang" class="cart-btn-nav">🛒 Keranjang <span class="cart-badge" id="navCartCount">0</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="page-title">
+    <section class="banner">
       <h1>Tentang ArkanTech Store</h1>
-      <p>Mengenal profil usaha, latar belakang pemilihan ide bisnis, serta komitmen layanan kami.</p>
-    </div>
+      <p>Usaha digital di bidang perangkat keras komputer, media penyimpanan, dan aksesoris pendukung produktivitas belajar serta kerja yang berlokasi di Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya.</p>
+    </section>
 
-    <div class="grid-2">
-      <section class="card">
-        <h2>💡 Profil & Alasan Memilih Usaha</h2>
-        <p><strong>ArkanTech Store</strong> adalah usaha ritel perangkat keras komputer dan aksesoris digital yang beroperasi di <strong>Perum Citra Karawang Megah</strong>. Ide usaha ini dipilih karena kebutuhan perangkat pendukung belajar praktik (seperti siswa jurusan TKJ), perkuliahan, dan pekerjaan kantoran terus meningkat, sementara pembeli sering membutuhkan penjelasan spesifikasi yang jujur dan mudah dipahami.</p>
-      </section>
+    <section class="cards-grid">
+      <article class="card">
+        <h2>Profil & Latar Belakang</h2>
+        <p><strong>ArkanTech Store</strong> dikembangkan sebagai proyek usaha digital berbasis kebutuhan sehari-hari pengguna laptop dan komputer, mulai dari siswa, mahasiswa, hingga pekerja kantoran.</p>
+        <p>Fokus utama kami adalah menyediakan pilihan barang yang fungsional, jelas spesifikasinya, dan mudah dipesan secara langsung.</p>
+      </article>
 
-      <section class="card">
-        <h2>🎯 Target Pelanggan</h2>
+      <article class="card">
+        <h2>Visi & Misi Usaha</h2>
+        <p><strong>Visi:</strong> Menjadi toko perlengkapan komputer dan aksesoris terpercaya yang mudah diakses oleh masyarakat sekitar.</p>
         <ul>
-          <li><strong>Pelajar SMK/SMA:</strong> Membutuhkan flashdisk, mouse, keyboard, dan upgrade SSD untuk tugas praktik.</li>
-          <li><strong>Mahasiswa:</strong> Memerlukan aksesoris laptop ergonomis untuk mengetik skripsi dan presentasi.</li>
-          <li><strong>Warga & Pekerja Sekitar:</strong> Membutuhkan perangkat pendukung kerja harian yang awet dan siap pakai.</li>
+          <li>Menyediakan produk penyimpanan, input, dan aksesoris dengan harga terjangkau.</li>
+          <li>Memberikan informasi spesifikasi produk yang jujur dan mudah dipahami.</li>
+          <li>Mempermudah pemesanan lewat katalog digital terhubung ke WhatsApp.</li>
         </ul>
-      </section>
+      </article>
 
-      <section class="card">
-        <h2>⭐ Keunggulan Usaha</h2>
+      <article class="card">
+        <h2>Keunggulan Layanan</h2>
         <ul>
-          <li><strong>Spesifikasi Jelas:</strong> Setiap produk mencantumkan detail teknis ringkas tanpa istilah membingungkan.</li>
-          <li><strong>Harga Transparan:</strong> Harga tercantum jelas beserta informasi promo yang sedang berlaku.</li>
-          <li><strong>Pengecekan Fungsi:</strong> Setiap unit diuji fungsi dasarnya sebelum diserahkan kepada pembeli.</li>
-          <li><strong>Pemesanan Praktis:</strong> Bisa memilih banyak item di keranjang lalu langsung terhubung ke WhatsApp.</li>
+          <li><strong>Lokasi Jelas:</strong> Berbasis di Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya, Karawang.</li>
+          <li><strong>Pemesanan Praktis:</strong> Bisa pilih satu produk atau checkout banyak barang sekaligus dari keranjang.</li>
+          <li><strong>Respon Langsung:</strong> Konfirmasi stok dan detail pesanan langsung via WhatsApp 0814-0058-5918.</li>
         </ul>
-      </section>
+      </article>
+    </section>
 
-      <section class="card">
-        <h2>📍 Area & Sistem Layanan</h2>
-        <p>Berbasis di <strong>Perum Citra Karawang Megah</strong>, melayani pemesanan online dengan sistem <strong>Cash on Delivery (COD)</strong> di area sekitar maupun pengiriman paket sesuai kesepakatan pembeli melalui konfirmasi WhatsApp (0814-0058-5918).</p>
-      </section>
-    </div>
-
-    <section class="highlight-box">
+    <section class="cta-box">
       <div>
-        <h3 style="font-size:1.05rem; color:#1e3a8a; margin-bottom:2px;">Siap Memilih Perangkat yang Kamu Butuhkan?</h3>
-        <p style="font-size:0.88rem; color:#1e40af;">Cek spesifikasi lengkap dan harga promo pada halaman katalog produk.</p>
+        <h3>Siap Memilih Perlengkapan Komputer Kamu?</h3>
+        <p>Cek katalog lengkap di halaman Produk atau hubungi langsung admin via WhatsApp.</p>
       </div>
-      <a href="produk.html" class="btn-primary">Buka Katalog Produk →</a>
+      <div class="btn-group">
+        <a href="produk.html" class="btn btn-primary">Buka Katalog Produk</a>
+        <a href="https://wa.me/6281400585918?text=Halo%20ArkanTech%20Store%20(Perumahan%20Citra%20Karawang%20Megah%2C%20Desa%20Lemahmulya%2C%20Kec.%20Majalaya)%2C%20saya%20ingin%20tahu%20lebih%20lanjut%20tentang%20toko%20ini." target="_blank" rel="noopener" class="btn btn-wa">Chat WhatsApp</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <strong>ArkanTech Store</strong> — Perum Citra Karawang Megah • WA: 0814-0058-5918<br/>
+    <strong>ArkanTech Store</strong> — Perumahan Citra Karawang Megah, Desa Lemahmulya, Kec. Majalaya • WA: 0814-0058-5918<br/>
     Website Bisnis Digital • Projek Kreatif dan Kewirausahaan (PKK)
   </footer>
 
-  <script>
-    const savedCart = JSON.parse(localStorage.getItem("arkantech_cart") || "[]");
-    document.getElementById("navCartCount").textContent = savedCart.reduce((s, i) => s + i.qty, 0);
-  </script>
+  <div class="creator-badge-pro" aria-label="Kredit pembuat">
+    <span class="creator-dot"></span>
+    <span>create by <span class="creator-handle">rkntfqrrhmn</span></span>
+  </div>
 </body>
-</html>
+  </html>
+  
